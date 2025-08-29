@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shehab Ghazi — Portfolio & CV</title>
+  <meta name="description" content="Professional portfolio for Shehab Ghazi — Warehouse Manager, Logistics & Inventory Specialist." />
+  <meta property="og:title" content="Shehab Ghazi — Portfolio & CV" />
+  <meta property="og:description" content="Explore Shehab Ghazi’s experience, skills, projects and contact information." />
+  <meta name="theme-color" content="#06b6d4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg: #071227;
+      --panel: #0d2230;
+      --muted: #97a8b6;
+      --text: #e6f6fb;
+      --brand: #06b6d4;
+      --brand-2:#7c3aed;
+      --ring: #38bdf8;
+      --ok: #22c55e;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(2,6,23,.45);
+      --container-width: min(1200px, 94vw);
+    }
+    :root.light{
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --muted: #475569;
+      --text: #071724;
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+    }
+
+    html{scroll-behavior:smooth}
+    *,*:before,*:after{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -50%, rgba(6,182,212,.06), transparent),
+        radial-gradient(1000px 600px at -10% 10%, rgba(124,58,237,.03), transparent),
+        var(--bg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{width:var(--container-width);margin-inline:auto;padding:0 16px}
+
+    /* Common components */
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.8rem 1.1rem;border-radius:999px;border:1px solid transparent;
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));
+      color:white;font-weight:700;box-shadow:var(--shadow);
+      transition:.18s transform ease, .18s box-shadow ease, .18s filter ease;
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-3px);filter:saturate(110%)}
+    .btn.ghost{
+      background:transparent;color:var(--text);
+      border:1px solid rgba(151,164,179,.12);
+      box-shadow:none;
+    }
+    .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .7rem;border-radius:999px;background:rgba(151,164,179,.08);border:1px solid rgba(151,164,179,.06);font-size:.9rem;color:var(--muted)}
+
+    /* Skip link */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;padding:.6rem 1rem;border-radius:10px;background:var(--panel);outline:2px solid var(--ring)}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:60;background:rgba(13,34,48,.55);backdrop-filter:saturate(140%) blur(6px);
+      border-bottom:1px solid rgba(151,164,179,.06);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.8rem;font-weight:800}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2));box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:#02181a;font-weight:900}
+    nav ul{display:flex;gap:.9rem;align-items:center;list-style:none;padding:0;margin:0}
+    nav a{padding:.55rem .8rem;border-radius:999px;color:var(--muted);font-weight:600}
+    nav a.active, nav a:hover{color:var(--text);background:rgba(151,164,179,.06)}
+    .nav-tools{display:flex;gap:.6rem;align-items:center}
+    .hamburger{display:none;background:transparent;border:none;color:var(--text);font-size:1.2rem;padding:.45rem;border-radius:10px;cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:1.6rem;align-items:center;padding:3.6rem 0}
+    .kicker{display:flex;gap:.6rem;align-items:center;color:var(--muted);font-weight:600}
+    .kicker .dot{width:9px;height:9px;border-radius:999px;background:var(--ok);box-shadow:0 0 14px var(--ok)}
+    h1{font-size:clamp(1.9rem, 2.6rem + 1vw, 3.6rem);line-height:1.05;margin:.6rem 0 .8rem}
+    .lead{font-size:1.03rem;color:var(--muted);max-width:64ch}
+    .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+    .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+    .stat{
+      background:linear-gradient(180deg, rgba(151,164,179,.04), transparent);
+      border:1px solid rgba(151,164,179,.08);border-radius:12px;padding:1rem 1.1rem;text-align:center
+    }
+    .stat h3{margin:0;font-size:1.4rem}
+    .stat p{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
+
+    /* Sections */
+    section{padding:3rem 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+    .section-title h2{margin:0;font-size:1.5rem}
+    .card{background:var(--panel);border:1px solid rgba(151,164,179,.06);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+    .about .portrait{border-radius:12px;overflow:hidden;border:1px solid rgba(151,164,179,.06);display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--brand),var(--brand-2));height:100%}
+    .portrait .initials{font-size:56px;font-weight:900;color:#02181a}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(3, 1fr);gap:1rem}
+    .skill{padding:1rem;border-radius:12px;border:1px solid rgba(151,164,179,.06);background:linear-gradient(180deg, rgba(151,164,179,.03), transparent)}
+    .meter{height:10px;border-radius:999px;background:rgba(151,164,179,.12);overflow:hidden;margin-top:.6rem}
+    .meter > span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:1rem}
+    .timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(151,164,179,.06)}
+    .tl-item{position:relative;margin-left:1.3rem;margin-bottom:1rem}
+    .tl-item:before{content:"";position:absolute;left:-1.53rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 6px rgba(6,182,212,.06)}
+
+    /* Projects */
+    .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+    .filters button{padding:.5rem .75rem;border-radius:999px;border:1px solid rgba(151,164,179,.08);background:transparent;color:var(--muted);cursor:pointer;font-weight:600}
+    .filters button.active, .filters button:hover{background:rgba(151,164,179,.06);color:var(--text)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .proj{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(151,164,179,.06);background:linear-gradient(180deg, rgba(151,164,179,.02), transparent)}
+    .proj .thumb{aspect-ratio:16/10;background:linear-gradient(120deg, rgba(6,182,212,.12), rgba(124,58,237,.06));display:grid;place-items:center}
+    .proj .body{padding:1rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+
+    /* Testimonials */
+    .testi-wrap{position:relative}
+    .testi{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}
+    .testi .item{min-width:300px;scroll-snap-align:center}
+
+    /* Blog (simple) */
+    .blog{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+    /* FAQ */
+    details{border:1px solid rgba(151,164,179,.06);border-radius:12px;padding:1rem;background:linear-gradient(180deg, rgba(151,164,179,.02), transparent)}
+    details + details{margin-top:.6rem}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Contact */
+    form.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .field{display:flex;flex-direction:column;gap:.4rem}
+    input, textarea, select{padding:.85rem;border-radius:12px;border:1px solid rgba(151,164,179,.08);background:transparent;color:var(--text)}
+    textarea{min-height:140px}
+
+    /* Footer */
+    footer{padding:2rem 0;border-top:1px solid rgba(151,164,179,.06);margin-top:2rem;color:var(--muted)}
+
+    /* Utilities */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .hidden{display:none !important}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .center{text-align:center}
+    .muted{color:var(--muted)}
+
+    /* Back to top */
+    #toTop{position:fixed;right:1rem;bottom:1rem;border-radius:999px;padding:.6rem .7rem;background:var(--panel);border:1px solid rgba(151,164,179,.06);box-shadow:var(--shadow);display:none;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr;gap:1rem;padding:2rem 0}
+      .about{grid-template-columns:1fr}
+      .skills{grid-template-columns:1fr 1fr}
+      .projects,.blog{grid-template-columns:1fr 1fr}
+      .statgrid{grid-template-columns:1fr 1fr}
+      form.grid{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      nav ul{position:absolute;inset:64px 1rem auto 1rem;background:var(--panel);border:1px solid rgba(151,164,179,.08);border-radius:14px;padding:.6rem;display:none;flex-direction:column}
+      nav ul.open{display:flex}
+      .hamburger{display:inline-flex}
+    }
+    @media (max-width:640px){
+      .skills{grid-template-columns:1fr}
+      .projects,.blog{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container nav" aria-label="Primary navigation">
+      <div class="brand" aria-hidden="false">
+        <span class="logo" aria-hidden="true">SG</span>
+        <span>Shehab <span style="color:var(--brand)">Ghazi</span></span>
+      </div>
+
+      <nav aria-label="Main">
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+        <ul id="menu">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <button id="themeToggle" class="chip" aria-pressed="false" title="Toggle theme">🌙 <span class="sr">Toggle theme</span></button>
+        <a class="btn" href="#contact">Hire / Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- HERO -->
+    <section id="home" class="hero" aria-label="Hero">
+      <div>
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> Available for opportunities</div>
+        <h1>Hi — I’m <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Shehab Ghazi</span><br><small style="font-weight:600;color:var(--muted)">Warehouse Manager • Inventory & Logistics (PepsiCo)</small></h1>
+        <p class="lead">Professional warehouse & logistics manager with extensive FMCG experience. Expert in SAP, inventory control, forecasting and team leadership. I build processes that reduce waste, improve KPIs and align operations with company goals.</p>
+
+        <div class="hero-cta">
+          <button class="btn" id="seeProjects">See Projects</button>
+          <button class="btn ghost" id="downloadTxtCta">Download CV (TXT)</button>
+          <button class="btn ghost" id="printBtn">Print / Save PDF</button>
+        </div>
+
+        <div class="statgrid" aria-hidden="true">
+          <div class="stat"><h3>18%</h3><p>Estimated expiry loss reduction</p></div>
+          <div class="stat"><h3>+12%</h3><p>Order accuracy improvement</p></div>
+          <div class="stat"><h3>2</h3><p>Team members promoted</p></div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="chip" style="margin-bottom:.6rem">Profile</div>
+        <div class="portrait" aria-hidden="true">
+          <!-- placeholder initials if no photo -->
+          <div class="initials">SG</div>
+        </div>
+
+        <div style="margin-top:1rem">
+          <h3 style="margin:.3rem 0">Quick Contact</h3>
+          <p class="muted" style="margin:.2rem 0"><strong>Phone:</strong> <a href="tel:+201099802038">+20 1099802038</a></p>
+          <p class="muted" style="margin:.2rem 0"><strong>Email:</strong> <a href="mailto:shehab.elsebaey@pepsico.com">shehab.elsebaey@pepsico.com</a></p>
+          <p class="muted" style="margin:.2rem 0"><strong>Location:</strong> Elobour — Cairo — Egypt</p>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="chip" id="downloadJsonBtn">Download JSON</button>
+          <button class="chip" id="emailBtn">Email</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-label="About Shehab">
+      <div class="section-title">
+        <h2>About</h2>
+        <span class="chip">Elobour — Cairo</span>
+      </div>
+
+      <div class="about">
+        <div class="card">
+          <h3 style="margin-top:0">Who is Shehab?</h3>
+          <p class="muted">Professional with deep experience in warehouse operations and FMCG logistics. Started in marketing, transitioned to logistics, and progressed into management at PepsiCo. Focuses on process improvement, data-driven forecasting, team coaching, and operational excellence.</p>
+
+          <div style="margin-top:12px" class="grid-2">
+            <div>
+              <p><strong>Core responsibilities</strong></p>
+              <ul class="muted">
+                <li>Warehouse operations & team leadership</li>
+                <li>Inventory control & SAP transactions</li>
+                <li>Forecasting, purchase alignment & KPI tracking</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Personal traits</strong></p>
+              <ul class="muted">
+                <li>Self-motivated, hands-on, collaborative</li>
+                <li>Strong communicator & coach</li>
+                <li>Organized, detail-oriented, deadline-driven</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Leadership & Management</h3>
+          <p class="muted">Experience in negotiation, relationship management, purchase forecasting, strategy alignment, innovation and sustainability-focused operations. Comfortable running audits, designing KPIs, and mentoring staff.</p>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:.2rem 0">Languages</h4>
+            <p class="muted">English — Reading & Writing: Excellent</p>
+            <h4 style="margin:.2rem 0;margin-top:8px">Education</h4>
+            <p class="muted">Bachelor of Tourism & Hotels — Alexandria University (2006) — Grade: Good</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-label="Skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <span class="chip">Professional tools & capabilities</span>
+      </div>
+
+      <div class="skills">
+        <div class="skill">
+          <strong>SAP (MM/WM)</strong>
+          <div class="meter" aria-label="SAP skill"><span style="width:92%"></span></div>
+          <p class="muted" style="margin-top:.6rem">Operational SAP experience for inventory and warehouse transactions.</p>
+        </div>
+
+        <div class="skill">
+          <strong>Sales Buzz</strong>
+          <div class="meter" aria-label="Sales Buzz skill"><span style="width:88%"></span></div>
+          <p class="muted" style="margin-top:.6rem">Used for sales and distribution coordination and reporting.</p>
+        </div>
+
+        <div class="skill">
+          <strong>Microsoft Office (Excel, Word, PowerPoint)</strong>
+          <div class="meter" aria-label="MS Office skill"><span style="width:90%"></span></div>
+          <p class="muted" style="margin-top:.6rem">Advanced Excel for reporting, analysis and dashboards.</p>
+        </div>
+
+        <div class="skill">
+          <strong>Forecasting & Data Analysis</strong>
+          <div class="meter" aria-label="Forecasting skill"><span style="width:82%"></span></div>
+          <p class="muted" style="margin-top:.6rem">Sales & inventory forecasting supporting purchase planning.</p>
+        </div>
+
+        <div class="skill">
+          <strong>Inventory Management</strong>
+          <div class="meter" aria-label="Inventory skill"><span style="width:91%"></span></div>
+          <p class="muted" style="margin-top:.6rem">Stock rotation, cycle counts and expiry management practices.</p>
+        </div>
+
+        <div class="skill">
+          <strong>Team Leadership</strong>
+          <div class="meter" aria-label="Leadership skill"><span style="width:86%"></span></div>
+          <p class="muted" style="margin-top:.6rem">Coaching, time management, and building reliable teams.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3 style="margin-top:0">Management skills</h3>
+        <p class="muted">Research, data analysis, relationship management, purchase forecasting, strategy, sustainability and company goal alignment.</p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-label="Experience">
+      <div class="section-title">
+        <h2>Experience</h2>
+        <span class="chip">Career timeline</span>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item card">
+          <strong>Warehouse Manager</strong> — Suez DC, PepsiCo
+          <div class="muted" style="margin-top:.4rem">March 1, 2021 — Present</div>
+          <p style="margin-top:.6rem" class="muted">Lead daily operations for receiving, storage, inventory and dispatch. Coordinate forecasting and procurement alignment. Implement KPI dashboards and drive process improvements that improved order accuracy and reduced expiry losses.</p>
+          <ul style="margin:.6rem 0 0 1.2rem">
+            <li>Oversee warehouse teams and KPIs for Suez Distribution Center.</li>
+            <li>Manage inventory control, forecasting and purchase planning.</li>
+            <li>Lead staff training, safety checks, and process audits.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item card">
+          <strong>Warehouse Keeper</strong> — N.C, Ain Shams, PepsiCo
+          <div class="muted" style="margin-top:.4rem">October 2010 — February 2021</div>
+          <p class="muted" style="margin-top:.6rem">Maintained accurate stock records, executed cycle counts and supported logistic schedules. Performed SAP transactions and reconciliations regularly.</p>
+        </div>
+
+        <div class="tl-item card">
+          <strong>Marketing Team Leader</strong> — Aqua Park Resort, Sharm Elsheikh
+          <div class="muted" style="margin-top:.4rem">July 2008 — August 2010</div>
+          <p class="muted" style="margin-top:.6rem">Led marketing activities, guest engagement and local promotions at the resort; supervised a small marketing team.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-label="Projects">
+      <div class="section-title">
+        <h2>Projects & Case Studies</h2>
+        <div class="filters" role="tablist" aria-label="Project filters">
+          <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button data-filter="ops" role="tab">Operations</button>
+          <button data-filter="process" role="tab">Process</button>
+          <button data-filter="training" role="tab">Training</button>
+        </div>
+      </div>
+
+      <div class="projects" id="projectGrid">
+        <article class="proj card" data-tags="ops">
+          <div class="thumb" aria-hidden="true">
+            <!-- decorative icon -->
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="body">
+            <h3>Inventory Optimization (Suez DC)</h3>
+            <p class="muted">Aligned safety stock with product velocity and seasonality — reduced holding costs while maintaining service levels.</p>
+            <div class="tags"><span class="chip">Forecasting</span><span class="chip">ABC Analysis</span></div>
+          </div>
+        </article>
+
+        <article class="proj card" data-tags="process">
+          <div class="thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="body">
+            <h3>KPI Dashboard</h3>
+            <p class="muted">Daily operational dashboard tracking picks, cycles and dispatch performance — improved response to exceptions and bottlenecks.</p>
+            <div class="tags"><span class="chip">Dashboards</span><span class="chip">KPI</span></div>
+          </div>
+        </article>
+
+        <article class="proj card" data-tags="training">
+          <div class="thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="body">
+            <h3>Training & Upskilling</h3>
+            <p class="muted">Onboarding and competency plans that helped promote team members and reduce operational errors.</p>
+            <div class="tags"><span class="chip">Coaching</span><span class="chip">SOP</span></div>
+          </div>
+        </article>
+
+        <article class="proj card" data-tags="ops process">
+          <div class="thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="body">
+            <h3>Expiry Management & Rotation</h3>
+            <p class="muted">Near-expiry flagging and promotion/transfer strategies to minimize product losses.</p>
+            <div class="tags"><span class="chip">Expiry</span><span class="chip">Rotation</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" aria-label="Testimonials">
+      <div class="section-title">
+        <h2>Testimonials</h2>
+        <span class="chip">What colleagues say</span>
+      </div>
+
+      <div class="testi-wrap">
+        <div class="testi" id="testi">
+          <div class="item card">
+            <p>“Shehab consistently delivered reliable operations and improved our KPIs. An excellent manager and mentor.”</p>
+            <p class="muted">— Manager, PepsiCo</p>
+          </div>
+          <div class="item card">
+            <p>“Great with people and processes — helped the team become faster and more accurate.”</p>
+            <p class="muted">— Colleague</p>
+          </div>
+          <div class="item card">
+            <p>“Professional and organized with a deep understanding of inventory and forecasting.”</p>
+            <p class="muted">— Partner</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (optional) -->
+    <section aria-label="FAQ">
+      <div class="section-title"><h2>FAQ</h2><span class="chip">Good to know</span></div>
+      <details><summary>What are your career strengths?</summary><p class="muted">Operations leadership, SAP expertise, inventory accuracy, forecasting and team development.</p></details>
+      <details><summary>How do you measure success?</summary><p class="muted">Key metrics like order accuracy, on-time dispatch, inventory variance and expiry loss.</p></details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact Shehab">
+      <div class="section-title"><h2>Contact</h2><span class="chip">Get in touch</span></div>
+
+      <div class="grid-2">
+        <form id="contactForm" class="card grid" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="service">Service / Reason</label>
+            <select id="service" name="service">
+              <option>Opportunity / Job</option>
+              <option>Consultation</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Budget (optional)</label>
+            <select id="budget" name="budget">
+              <option>—</option>
+              <option>$1k – $3k</option>
+              <option>$3k – $7k</option>
+              <option>$7k – $15k</option>
+              <option>$15k+</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1 / -1">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your request" required></textarea>
+          </div>
+          <div>
+            <button class="btn" type="submit">Send Message</button>
+          </div>
+          <p id="formMsg" class="muted" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card">
+          <h3 style="margin-top:0">Contact Info</h3>
+          <p class="muted"><strong>Phone:</strong> <a href="tel:+201099802038">+20 1099802038</a></p>
+          <p class="muted"><strong>Email:</strong> <a href="mailto:shehab.elsebaey@pepsico.com">shehab.elsebaey@pepsico.com</a></p>
+          <p class="muted"><strong>Location:</strong> Elobour — Cairo — Egypt</p>
+
+          <div style="margin-top:12px">
+            <button class="btn ghost" id="downloadPdfSmall">Print Resume</button>
+            <button class="btn" id="downloadJsonSmall">Download JSON</button>
+          </div>
+
+          <div style="height:160px;border-radius:12px;overflow:hidden;border:1px solid rgba(151,164,179,.06);margin-top:12px">
+            <!-- small decorative map -->
+            <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+              <defs><linearGradient id="m" x1="0" x2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+              <rect width="600" height="260" fill="#071227"/>
+              <path d="M20 200 C 80 120, 180 220, 260 160 S 420 120, 580 180" stroke="url(#m)" stroke-width="6" fill="none" opacity=".6"/>
+              <circle cx="420" cy="160" r="8" fill="#06b6d4"/>
+              <text x="434" y="156" fill="#e6f6fb" font-size="14">Elobour, Cairo</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button id="toTop" aria-label="Back to top">↑</button>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <p>© <span id="year"></span> Shehab Ghazi — All rights reserved.</p>
+        <p class="muted center">Built for presenting CV & professional achievements — printable and shareable.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* -------------------------
+       Theme toggle with persistence
+    ------------------------- */
+    (function(){
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      function setTheme(mode){
+        if(mode === 'light'){
+          root.classList.add('light');
+          themeToggle.setAttribute('aria-pressed','true');
+          themeToggle.textContent = '☀️';
+        } else {
+          root.classList.remove('light');
+          themeToggle.setAttribute('aria-pressed','false');
+          themeToggle.textContent = '🌙';
+        }
+        localStorage.setItem('theme', mode);
+      }
+      const preferred = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      setTheme(preferred);
+      themeToggle.addEventListener('click', ()=> setTheme(root.classList.contains('light') ? 'dark' : 'light'));
+    })();
+
+    /* -------------------------
+       Mobile nav toggle & scrollspy
+    ------------------------- */
+    (function(){
+      const hamburger = document.getElementById('hamburger');
+      const menu = document.getElementById('menu');
+      hamburger.addEventListener('click', ()=> menu.classList.toggle('open'));
+
+      // close mobile menu on link click
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> menu.classList.remove('open')));
+
+      // intersection observer for active nav link
+      const links = Array.from(menu.querySelectorAll('a'));
+      const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const id = '#' + entry.target.id;
+          const link = links.find(l => l.getAttribute('href') === id);
+          if(entry.isIntersecting){
+            links.forEach(l => l.classList.remove('active'));
+            if(link) link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 });
+      sections.forEach(s => s && observer.observe(s));
+    })();
+
+    /* -------------------------
+       Project filters
+    ------------------------- */
+    (function(){
+      const filterBtns = document.querySelectorAll('.filters button');
+      const projectGrid = document.getElementById('projectGrid');
+      if(!projectGrid) return;
+      filterBtns.forEach(btn => btn.addEventListener('click', () => {
+        filterBtns.forEach(b=> b.classList.remove('active'));
+        btn.classList.add('active');
+        const tag = btn.dataset.filter;
+        projectGrid.querySelectorAll('.proj').forEach(card => {
+          const tags = (card.dataset.tags || '').split(' ');
+          const has = tag === 'all' || tags.includes(tag);
+          card.style.display = has ? 'block' : 'none';
+        });
+      }));
+    })();
+
+    /* -------------------------
+       Contact form (demo)
+    ------------------------- */
+    (function(){
+      const form = document.getElementById('contactForm');
+      const formMsg = document.getElementById('formMsg');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        if(!data.name || !data.email || !data.message){
+          formMsg.textContent = 'Please fill in required fields.';
+          formMsg.style.color = 'var(--warn)';
+          return;
+        }
+        formMsg.textContent = 'Sending...';
+        setTimeout(()=>{
+          formMsg.textContent = 'Thanks, ' + data.name + '! Message sent (demo).';
+          formMsg.style.color = 'var(--ok)';
+          form.reset();
+        }, 700);
+      });
+    })();
+
+    /* -------------------------
+       Downloads: TXT & JSON, print
+    ------------------------- */
+    (function(){
+      function buildTxt(){
+        return `Shehab Ghazi
+Phone: +20 1099802038
+Email: shehab.elsebaey@pepsico.com
+Location: Elobour, Cairo, Egypt
+
+Objective:
+To enhance my professional skills, capabilities and knowledge in an organization which recognizes the value of hard work and trusts me with responsibilities and challenges.
+
+Experience:
+- Warehouse Manager — Suez DC (PepsiCo) — Mar 1, 2021 – Present
+  - Oversee warehouse operations, inventory, forecasting and team management.
+- Warehouse Keeper — N.C, Ain Shams (PepsiCo) — Oct 2010 – Feb 2021
+  - Inventory control, SAP transactions, cycle counts.
+- Marketing Team Leader — Aqua Park Resort (Sharm Elsheikh) — Jul 2008 – Aug 2010
+
+Education:
+- Bachelor of Tourism & Hotels — Alexandria University (2006) — Grade: Good
+
+Skills:
+SAP (MM/WM), Sales Buzz, Microsoft Office (Excel, Word, PowerPoint), Forecasting, Inventory Optimization
+
+Personal:
+DOB: 10/10/1984 • Married • Egyptian
+`;
+      }
+
+      function buildJSON(){
+        return {
+          name: 'Shehab Ghazi',
+          phone: '+20 1099802038',
+          email: 'shehab.elsebaey@pepsico.com',
+          location: 'Elobour, Cairo, Egypt',
+          objective: 'To enhance my professional skills, capabilities and knowledge in an organization which recognizes the value of hard work and trusts me with responsibilities and challenges.',
+          experience: [
+            {title:'Warehouse Manager', employer:'PepsiCo - Suez DC', start:'2021-03-01', end:'Present'},
+            {title:'Warehouse Keeper', employer:'PepsiCo - N.C, Ain Shams', start:'2010-10-01', end:'2021-02-28'},
+            {title:'Marketing Team Leader', employer:'Aqua Park Resort', start:'2008-07-01', end:'2010-08-31'}
+          ],
+          education: [{degree:'BSc Tourism & Hotels', institution:'Alexandria University', year:2006, grade:'Good'}],
+          skills: ['SAP','Sales Buzz','Microsoft Office','Forecasting','Inventory Optimization']
+        };
+      }
+
+      document.getElementById('downloadTxtCta').addEventListener('click', ()=> {
+        const blob = new Blob([buildTxt()], {type:'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'Shehab_Ghazi_CV.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('downloadJsonBtn').addEventListener('click', ()=> {
+        const data = buildJSON();
+        const a = document.createElement('a'); a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data,null,2)); a.download = 'Shehab_Ghazi.json'; document.body.appendChild(a); a.click(); a.remove();
+      });
+
+      document.getElementById('downloadJsonSmall').addEventListener('click', ()=> document.getElementById('downloadJsonBtn').click());
+      document.getElementById('downloadTxt').addEventListener('click', ()=> document.getElementById('downloadTxtCta').click());
+
+      document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+      document.getElementById('downloadPdfSmall').addEventListener('click', ()=> window.print());
+    })();
+
+    /* -------------------------
+       Mini KPI chart (canvas)
+    ------------------------- */
+    (function(){
+      const c = document.getElementById('miniChart');
+      if(!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const months = ['Mar','Apr','May','Jun','Jul','Aug'];
+      const values = [72,78,85,80,90,92];
+      const max = Math.max(...values), min = Math.min(...values);
+      ctx.clearRect(0,0,W,H);
+      ctx.strokeStyle='rgba(255,255,255,0.04)'; ctx.lineWidth=1;
+      for(let i=0;i<4;i++){ const y=10 + i*(H-30)/3; ctx.beginPath(); ctx.moveTo(30,y); ctx.lineTo(W-10,y); ctx.stroke(); }
+      ctx.beginPath();
+      for(let i=0;i<values.length;i++){
+        const x = 30 + i*((W-40)/(values.length-1));
+        const y = 10 + (1 - (values[i]-min)/(max-min))*(H-30);
+        i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle='rgba(6,182,212,0.95)'; ctx.lineWidth=2; ctx.stroke();
+      ctx.lineTo(W-10,H-10); ctx.lineTo(30,H-10); ctx.closePath(); ctx.fillStyle='rgba(6,182,212,0.06)'; ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.font='12px Inter';
+      months.forEach((m,i)=>{ const x = 30 + i*((W-40)/(values.length-1)); ctx.fillText(m, x-10, H-4); });
+    })();
+
+    /* -------------------------
+       Back to top button
+    ------------------------- */
+    (function(){
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', ()=> { toTop.style.display = window.scrollY > 600 ? 'inline-flex' : 'none'; });
+      toTop.addEventListener('click', ()=> window.scrollTo({ top:0, behavior:'smooth' }));
+    })();
+
+    /* -------------------------
+       Small extras
+    ------------------------- */
+    (function(){
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // "See Projects" scroll
+      document.getElementById('seeProjects').addEventListener('click', ()=> {
+        document.querySelector('a[href="#projects"]').click();
+        document.getElementById('projectGrid').scrollIntoView({behavior:'smooth'});
+      });
+
+      // Email quick button
+      document.getElementById('emailBtn').addEventListener('click', ()=> {
+        window.location.href = 'mailto:shehab.elsebaey@pepsico.com?subject=Opportunity%20Contact';
+      });
+    })();
+  </script>
+</body>
+</html>
